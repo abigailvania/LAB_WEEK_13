@@ -8,6 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import android.util.Log
 
 class MovieRepository(
     private val movieService: MovieService,
@@ -27,5 +28,22 @@ class MovieRepository(
                 emit(savedMovies)
             }
         }.flowOn(Dispatchers.IO)
+    }
+
+    suspend fun fetchMoviesFromNetwork() {
+        val movieDao: MovieDao = movieDatabase.movieDao()
+
+        try {
+            val popularMovies = movieService.getPopularMovies(apiKey)
+            val moviesFetched = popularMovies.results
+
+            movieDao.addMovies(moviesFetched)
+
+        } catch (exception: Exception) {
+            Log.d(
+                "MovieRepository",
+                "An error occurred: ${exception.message}"
+            )
+        }
     }
 }
