@@ -1,0 +1,21 @@
+Why is MVVM important? Which files represent Model, which files represent View, and which files represent ViewModel?
+MVVM dapat membantu untuk memisahkan kode aplikasi menjadi 3 lapisan, yaitu Model, View, dan ViewModel. Pemisahan dilakukan terhadap logika bisnis dengan logika tampilan (UI) agar pengembangan dan pengujian aplikasi apat dilakukan lebih mudah tanpa perlu untuk menulis kode baru. Jika ada masalah yang terjadi pada salah satu komponen, maka tidak perlu untuk mengubah komponen lainnya yang sudah berjalan dengan lancar. 
+
+Contoh Model adalah Movie.kt, PopularMovie.kt, MovieService.kt, MovieDao.kt, MovieDatabase.kt.
+Contoh View adalah activity_main.xml, activity_detail.xml, MainActivity.kt, DetailsActivity.kt, MovieAdapter.kt, RecyclerViewBind.kt.
+Contoh ViewModel adalah MovieViewMModel.kt.
+
+In Part 1, you implemented Data Binding, why is this more efficient than using the normal method?
+Penggunaan Data Binding dapat meningkatkan efisiensi dikarenakan dapat membuat kode menjadi lebih singkat. Data Binding juga membantu untuk menghubungkan data pada Model dangan UI secara otomatis, sehingga jika terdapat perubahan pada data Model, UI dapat ter-update secara otomatis. 
+
+In Part 2, you implemented Singleton Pattern, why is this important?
+Singleton Pattern memastikan bahwa suatu kelas hanya akan memiliki satu instance yang dapat diakses secara global pada seluruh aplikasi. Hal ini dapat membantu untuk mencegah terciptanya duplikasi dari objek yang hanya dibutuhkan satu saja, sehingga tidak perlu untuk dibuat berulang-ulang. Singleton Pattern membantu untuk mengurangi ruang yang digunakan untuk sebuah aplikasi dan memastikan data tetap konsisten karena data yang digunakan adalah data yang sama.
+
+In Part 2 & 3, you implemented the Repository Pattern, why is this important?
+Repository Pattern membantu memisahkan query business logic dan data access logic ke dalam komponen terpisah (repository), sehingga mengurangi duplikasi kode dan membuat kode yang ada menjadi lebih mudah untuk dipahami oleh orang lain pada team karena adanya standar pengambilann data. Selain itu, jika terjadi perubahan pada database, hanya perlu mengganti repository dari database saja. 
+
+In Part 3, you implemented the Worker Manager, is there another way to refresh your database with the latest data other than using worker?
+Iya. Contoh lain yang dapat digunakan adalah:
+a. Melakukan refresh manual pada API.
+b. Menggunakan LiveData/Flow agar bisa fetch otomatis.
+c. Menggunakan lifecycle dengan onResume() untuk fetch data.
